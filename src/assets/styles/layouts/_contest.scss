@@ -1,0 +1,159 @@
+@use "../variables" as v;
+@use "../functions" as f;
+
+// Paleta de la página en oklch. En pantallas con gamut ancho, el dorado mejora con display-p3
+.contest {
+  --contest-wine: oklch(38% 0.13 20deg);
+  --contest-wine-dark: oklch(24% 0.05 20deg);
+  --contest-gold: oklch(75% 0.12 80deg);
+  --contest-paper: oklch(95% 0.03 85deg);
+  --contest-card: oklch(97% 0.02 85deg);
+
+  @supports (color: color(display-p3 1 1 1)) {
+    --contest-gold: color(display-p3 0.88 0.66 0.25);
+  }
+}
+
+.contest-hero {
+  display: grid;
+  place-items: center;
+  min-block-size: 70svh;
+  padding-block: f.space(6);
+  color: var(--contest-paper);
+  background: linear-gradient(135deg, var(--contest-wine), var(--contest-wine-dark));
+  border-block-end: f.rem(4) solid var(--contest-gold);
+
+  // Contenedor: el título y los botones responden a SU ancho
+  &__inner {
+    container: hero / inline-size;
+    inline-size: 100%;
+    max-inline-size: 48rem;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    margin-block-end: f.space(1);
+    font-size: f.rem(14);
+    font-weight: 700;
+    color: var(--contest-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  &__title {
+    margin-block-end: f.space(2);
+
+    // cqi = 1% del ancho del contenedor
+    font-size: clamp(2.25rem, 9cqi, 4.5rem);
+    line-height: 1.05;
+    color: var(--contest-paper);
+  }
+
+  &__lead {
+    font-size: f.rem(18);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: f.space(2);
+    margin-block-start: f.space(3);
+
+    @container hero (min-width: 30rem) {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+}
+
+.contest-section {
+  padding-block: f.space(6);
+
+  &__title {
+    margin-block-end: f.space(4);
+    text-align: center;
+  }
+}
+
+.prizes {
+  container: prizes / inline-size;
+
+  &__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: f.space(3);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @container prizes (min-width: 40rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.prize {
+  --prize-color: var(--contest-gold);
+
+  padding: f.space(3);
+  text-align: center;
+  background-color: var(--contest-card);
+  border: f.rem(1) solid var(--prize-color);
+  border-block-start: f.rem(6) solid var(--prize-color);
+
+  &--silver {
+    --prize-color: oklch(80% 0.02 250deg);
+  }
+
+  &--bronze {
+    --prize-color: oklch(65% 0.1 55deg);
+  }
+
+  &__icon {
+    font-size: f.rem(32);
+    color: var(--prize-color);
+  }
+
+  &__name {
+    margin-block: f.space(1);
+    font-size: f.rem(22);
+  }
+
+  &__amount {
+    margin: 0;
+    font-size: f.rem(28);
+    font-weight: 700;
+    color: var(--contest-wine);
+  }
+}
+
+.rules {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+.entry {
+  container: entry / inline-size;
+  max-inline-size: 48rem;
+  padding: f.space(4);
+  margin-inline: auto;
+  background-color: var(--contest-card);
+  border: f.rem(1) solid var(--contest-gold);
+  border-block-start: f.rem(6) solid var(--contest-wine);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: f.space(3);
+
+    @container entry (min-width: 34rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__field--wide {
+    @container entry (min-width: 34rem) {
+      grid-column: 1 / -1;
+    }
+  }
+}

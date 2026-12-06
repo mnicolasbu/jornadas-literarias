@@ -1,0 +1,151 @@
+@use "../variables" as v;
+@use "../functions" as f;
+
+// Estilos base con especificidad 0: cualquier clase posterior los sobrescribe
+@layer base {
+  :where(.article__body) :where(p, li) {
+    line-height: 1.75;
+  }
+
+  :where(.article__body) p {
+    margin-block-end: f.space(2);
+  }
+}
+
+@layer components {
+  .article {
+    padding-block: f.space(4) f.space(8);
+
+    &__inner {
+      max-inline-size: 52rem;
+      margin-inline: auto;
+      container: article / inline-size;
+    }
+
+    &__header {
+      margin-block: f.space(3);
+    }
+
+    &__eyebrow {
+      margin-block-end: f.space(1);
+      font-size: f.rem(14);
+      font-weight: 700;
+      color: v.$color-gold;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    &__title {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.1;
+    }
+
+    &__meta {
+      margin: 0;
+      font-size: f.rem(15);
+      color: f.tint(v.$color-ink, 25%);
+    }
+
+    &__figure {
+      margin: f.space(4) 0;
+    }
+
+    &__image {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: f.rem(3) solid v.$color-gold;
+    }
+
+    &__caption {
+      margin-block-start: f.space(1);
+      font-size: f.rem(14);
+      font-style: italic;
+    }
+
+    // :has() -> solo la figura que contiene un pie de foto se enmarca
+    &__figure:has(.article__caption) {
+      padding: f.space(2);
+      background-color: v.$color-paper-dark;
+    }
+
+    &__lead {
+      font-size: f.rem(20);
+      font-style: italic;
+      color: v.$color-wine;
+    }
+
+    // :is() -> un solo bloque para h2 y h3
+    &__body :is(h2, h3) {
+      margin-block: f.space(4) f.space(1);
+      font-size: f.rem(26);
+    }
+
+    &__section {
+      margin-block-end: f.space(3);
+    }
+
+    // :has() -> la sección que contiene una lista se destaca
+    &__section:has(> .article__list) {
+      padding: f.space(3);
+      background-color: v.$color-paper-dark;
+      border-inline-start: f.rem(4) solid v.$color-gold;
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: f.space(2);
+      padding: 0;
+      margin: f.space(2) 0 0;
+      list-style: none;
+      counter-reset: step;
+
+      // Responde al ancho del artículo, no al de la ventana
+      @container article (min-width: 40rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    &__item {
+      counter-increment: step;
+
+      &::before {
+        display: block;
+        margin-block-end: f.space(1);
+        font-family: v.$headings-font-family;
+        font-size: f.rem(32);
+        font-weight: 700;
+        line-height: 1;
+        color: v.$color-gold;
+        content: counter(step);
+      }
+    }
+
+    // Cita destacada
+    &__quote {
+      padding: f.space(2) f.space(3);
+      margin: f.space(4) 0;
+      font-family: v.$headings-font-family;
+      font-size: f.rem(22);
+      font-style: italic;
+      color: v.$color-wine;
+      border-inline-start: f.rem(4) solid v.$color-gold;
+
+      p {
+        margin-block-end: 0;
+      }
+    }
+
+    &__quote-author {
+      display: block;
+      margin-block-start: f.space(1);
+      font-family: v.$font-family-sans-serif;
+      font-size: f.rem(14);
+      font-style: normal;
+      color: v.$color-ink;
+    }
+  }
+}

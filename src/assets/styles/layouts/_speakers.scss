@@ -1,0 +1,99 @@
+@use "../variables" as v;
+@use "../functions" as f;
+
+@layer components {
+  .speakers {
+    padding-block: f.space(5) f.space(8);
+
+    &__header {
+      max-inline-size: 40rem;
+      margin-block-end: f.space(5);
+    }
+
+    &__eyebrow {
+      margin-block-end: f.space(1);
+      font-size: f.rem(14);
+      font-weight: 700;
+      color: v.$color-gold;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    &__title {
+      font-size: clamp(2.25rem, 6vw, 3.5rem);
+    }
+
+    &__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: f.space(4);
+    }
+
+    // Cada item es un contenedor: la ficha de dentro responde a su ancho
+    &__item {
+      flex: 1 1 18rem;
+      container: speaker / inline-size;
+    }
+  }
+
+  .speaker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: f.space(2);
+    block-size: 100%;
+    padding: f.space(3);
+    text-align: center;
+    background-color: v.$color-paper-dark;
+    border: f.rem(1) solid v.$color-gold;
+    border-block-start-width: f.rem(4);
+
+    &__photo {
+      flex-shrink: 0;
+      inline-size: min(100%, 10rem);
+      block-size: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: f.rem(3) solid v.$color-gold;
+      border-radius: 50%;
+
+      // Para la foto de la escritora, que tiene la cara arriba a la izquierda
+      &--top {
+        object-position: 25% 15%;
+      }
+    }
+
+    &__name {
+      margin-block-end: f.space(0.5);
+      font-size: f.rem(22);
+    }
+
+    &__role {
+      margin-block-end: f.space(1);
+      font-size: f.rem(14);
+      font-weight: 700;
+      color: v.$color-gold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    &__session {
+      margin-block-start: f.space(1);
+      font-size: f.rem(14);
+      font-weight: 600;
+      color: v.$color-wine;
+    }
+
+    // Si la ficha tiene sitio, foto a la izquierda y texto a la derecha
+    @container speaker (min-width: 28rem) {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: f.space(3);
+      text-align: start;
+
+      &__photo {
+        inline-size: 8rem;
+      }
+    }
+  }
+}

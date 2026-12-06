@@ -1,0 +1,18 @@
+@use "sass:color";
+@use "sass:math";
+
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+@function space($n) {
+  @return $n * 0.5rem;
+}
+
+@function tint($c, $pct) {
+  @return color.mix(#fff, $c, $pct);
+}
+
+@function shade($c, $pct) {
+  @return color.mix(#000, $c, $pct);
+}

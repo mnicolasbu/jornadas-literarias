@@ -1,0 +1,40 @@
+@use "../variables" as v;
+@use "../functions" as f;
+@use "../mixins" as m;
+
+.site-header {
+  background-color: v.$color-paper-dark;
+  border-block-end: f.rem(3) solid v.$color-gold;
+
+  &__brand {
+    font-family: v.$headings-font-family;
+    font-size: f.rem(24);
+    font-weight: 700;
+    color: v.$color-wine;
+
+    &:hover,
+    &:focus-visible {
+      color: f.shade(v.$color-wine, 25%);
+    }
+  }
+
+  &__link {
+    padding-block: f.space(1);
+    font-weight: 600;
+    color: v.$color-ink;
+
+    &:hover,
+    &:focus-visible {
+      color: v.$color-wine;
+    }
+
+    &.active {
+      color: v.$color-wine;
+      border-block-end: f.rem(2) solid v.$color-gold;
+    }
+
+    @include m.up("lg") {
+      margin-inline-start: f.space(2);
+    }
+  }
+}

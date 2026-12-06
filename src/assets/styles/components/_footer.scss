@@ -1,0 +1,68 @@
+@use "../variables" as v;
+@use "../functions" as f;
+@use "../mixins" as m;
+
+.site-footer {
+  padding-block: f.space(6) f.space(3);
+  color: v.$color-paper;
+  background-color: v.$color-ink;
+  border-block-start: f.rem(3) solid v.$color-gold;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: f.space(4);
+
+    @include m.up("md") {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &__col {
+    flex: 1;
+  }
+
+  &__title {
+    margin-block-end: f.space(2);
+    font-family: v.$headings-font-family;
+    font-size: f.rem(20);
+    color: v.$color-gold;
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__address {
+    font-style: normal;
+  }
+
+  &__link {
+    color: v.$color-paper;
+
+    &:hover,
+    &:focus-visible {
+      color: v.$color-gold;
+    }
+  }
+
+  &__social {
+    display: flex;
+    gap: f.space(2);
+    padding: 0;
+    margin: f.space(2) 0 0;
+    list-style: none;
+    font-size: f.rem(22);
+  }
+
+  &__legal {
+    padding-block-start: f.space(3);
+    margin: f.space(4) 0 0;
+    font-size: f.rem(14);
+    text-align: center;
+    border-block-start: f.rem(1) solid f.tint(v.$color-ink, 25%);
+  }
+}

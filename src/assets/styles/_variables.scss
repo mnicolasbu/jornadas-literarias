@@ -1,0 +1,33 @@
+// Paleta del proyecto
+$color-ink: #2b1a1d;
+$color-paper: #f6efdf;
+$color-paper-dark: #ebe0c8;
+$color-wine: #7a1f2b;
+$color-gold: #b8893b;
+
+// Breakpoints propios (mobile first)
+$breakpoints: (
+  "sm": 36rem,
+  "md": 48rem,
+  "lg": 62rem,
+  "xl": 75rem
+);
+
+// Personalización de Bootstrap
+$primary: $color-wine;
+$secondary: $color-gold;
+$body-bg: $color-paper;
+$body-color: $color-ink;
+$headings-color: $color-wine;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: georgia, "Times New Roman", serif;
+$enable-shadows: false;
+$border-radius: 0.25rem;
+$btn-border-radius: 0;
+$navbar-padding-y: 1rem;
+$navbar-light-color: $color-ink;
+$card-border-radius: 0;
+$card-bg: $color-paper;
+$accordion-button-active-bg: $color-paper-dark;
+$accordion-button-active-color: $color-wine;
+$modal-content-border-radius: 0;

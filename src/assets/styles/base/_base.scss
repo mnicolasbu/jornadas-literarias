@@ -1,0 +1,27 @@
+@use "../variables" as v;
+@use "../functions" as f;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+
+  &__main {
+    flex: 1;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 1100;
+  padding: f.space(1) f.space(2);
+  color: v.$color-paper;
+  background-color: v.$color-wine;
+  transform: translateY(-100%);
+
+  &:focus {
+    transform: translateY(0);
+  }
+}

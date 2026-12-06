@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jornadas literarias de fantasía y poesía en Murcia.">
+  <title>Versos y Dragones | Concurso</title>
+  <link rel="stylesheet" href="./assets/styles/main.scss">
+  <script type="module" src="./assets/scripts/main.js"></script>
+</head>
+<body class="page">
+  <header class="site-header">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <nav class="navbar navbar-expand-lg" aria-label="Principal">
+      <div class="container">
+        <a class="navbar-brand site-header__brand" href="index.html">
+          <i class="fa-solid fa-dragon" aria-hidden="true"></i> Versos y Dragones
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu-principal">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link site-header__link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link site-header__link" href="ponentes.html">Ponentes</a></li>
+            <li class="nav-item"><a class="nav-link site-header__link" href="articulo.html">Artículo</a></li>
+            <li class="nav-item"><a class="nav-link site-header__link active" aria-current="page" href="concurso.html">Concurso</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" class="page__main contest">
+    <section class="contest-hero" aria-labelledby="concurso-titulo">
+      <div class="container">
+        <div class="contest-hero__inner">
+          <p class="contest-hero__eyebrow">Concurso literario · 2027</p>
+          <h1 class="contest-hero__title" id="concurso-titulo">Escribe tu propio dragón</h1>
+          <p class="contest-hero__lead">Un concurso abierto de poesía y relato de fantasía. Envía tu texto antes del 30 de abril de 2027 y compite por tres premios.</p>
+          <div class="contest-hero__actions">
+            <a class="btn btn-secondary btn-lg" href="#inscripcion">Inscríbete</a>
+            <a class="btn btn-outline-light btn-lg" href="#bases">Leer las bases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contest-section" aria-labelledby="premios-titulo">
+      <div class="container">
+        <h2 class="contest-section__title" id="premios-titulo">Premios</h2>
+        <div class="prizes">
+          <ul class="prizes__list">
+            <li class="prize">
+              <i class="fa-solid fa-trophy prize__icon" aria-hidden="true"></i>
+              <h3 class="prize__name">Primer premio</h3>
+              <p class="prize__amount">500 €</p>
+              <p class="mb-0">Y publicación del texto en la antología de las jornadas.</p>
+            </li>
+            <li class="prize prize--silver">
+              <i class="fa-solid fa-medal prize__icon" aria-hidden="true"></i>
+              <h3 class="prize__name">Segundo premio</h3>
+              <p class="prize__amount">250 €</p>
+              <p class="mb-0">Y lectura pública durante la clausura.</p>
+            </li>
+            <li class="prize prize--bronze">
+              <i class="fa-solid fa-award prize__icon" aria-hidden="true"></i>
+              <h3 class="prize__name">Tercer premio</h3>
+              <p class="prize__amount">100 €</p>
+              <p class="mb-0">Y un lote de libros de fantasía y poesía.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contest-section" id="bases" aria-labelledby="bases-titulo">
+      <div class="container">
+        <h2 class="contest-section__title" id="bases-titulo">Bases del concurso</h2>
+        <div class="accordion rules" id="acordeon-bases">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#base-1" aria-expanded="true" aria-controls="base-1">Quién puede participar</button>
+            </h3>
+            <div id="base-1" class="accordion-collapse collapse show" data-bs-parent="#acordeon-bases">
+              <div class="accordion-body">Cualquier persona mayor de 16 años. Cada participante puede enviar una obra por categoría.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#base-2" aria-expanded="false" aria-controls="base-2">Categorías y extensión</button>
+            </h3>
+            <div id="base-2" class="accordion-collapse collapse" data-bs-parent="#acordeon-bases">
+              <div class="accordion-body">Poesía, de hasta 60 versos. Relato de fantasía, de hasta 3000 palabras. Los textos deben ser originales e inéditos.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#base-3" aria-expanded="false" aria-controls="base-3">Plazo y fallo</button>
+            </h3>
+            <div id="base-3" class="accordion-collapse collapse" data-bs-parent="#acordeon-bases">
+              <div class="accordion-body">El plazo termina el 30 de abril de 2027. El fallo se hará público en la clausura de las jornadas, el domingo 16 de mayo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contest-section" id="inscripcion" aria-labelledby="inscripcion-titulo">
+      <div class="container">
+        <h2 class="contest-section__title" id="inscripcion-titulo">Inscripción</h2>
+        <div class="entry">
+          <form name="inscripcion" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="inscripcion">
+            <p class="d-none">
+              <label>No rellenar: <input name="bot-field"></label>
+            </p>
+
+            <div class="entry__grid">
+              <div>
+                <label class="form-label" for="nombre">Nombre completo</label>
+                <input class="form-control" type="text" id="nombre" name="nombre" autocomplete="name" required>
+              </div>
+              <div>
+                <label class="form-label" for="email">Correo electrónico</label>
+                <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label class="form-label" for="categoria">Categoría</label>
+                <select class="form-select" id="categoria" name="categoria" required>
+                  <option value="" selected disabled>Elige una categoría</option>
+                  <option value="poesia">Poesía</option>
+                  <option value="relato">Relato de fantasía</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="titulo">Título de la obra</label>
+                <input class="form-control" type="text" id="titulo" name="titulo" required>
+              </div>
+              <div class="entry__field--wide">
+                <label class="form-label" for="texto">Tu texto o un enlace a él</label>
+                <textarea class="form-control" id="texto" name="texto" rows="6" required></textarea>
+              </div>
+              <div class="entry__field--wide">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bases-ok" name="bases" required>
+                  <label class="form-check-label" for="bases-ok">He leído y acepto las bases del concurso.</label>
+                </div>
+              </div>
+              <div class="entry__field--wide">
+                <button class="btn btn-primary btn-lg" type="submit">Enviar mi obra</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__col">
+          <p class="site-footer__title">Versos y Dragones</p>
+          <p>Jornadas literarias de fantasía y poesía en Murcia.</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Pie de página">
+          <p class="site-footer__title">Secciones</p>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="index.html">Inicio</a></li>
+            <li><a class="site-footer__link" href="ponentes.html">Ponentes</a></li>
+            <li><a class="site-footer__link" href="articulo.html">Artículo</a></li>
+            <li><a class="site-footer__link" href="concurso.html">Concurso</a></li>
+          </ul>
+        </nav>
+        <div class="site-footer__col">
+          <p class="site-footer__title">Contacto</p>
+          <address class="site-footer__address">
+            Murcia, España<br>
+            <a class="site-footer__link" href="mailto:info@versosydragones.example">info@versosydragones.example</a>
+          </address>
+          <ul class="site-footer__social">
+            <li><a class="site-footer__link" href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a class="site-footer__link" href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+            <li><a class="site-footer__link" href="https://x.com/" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="site-footer__legal">© 2026 Versos y Dragones. Proyecto académico UOC.</p>
+    </div>
+  </footer>
+</body>
+</html>
