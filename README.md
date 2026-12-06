@@ -10,7 +10,7 @@ PEC 2 de Herramientas HTML y CSS II (M4.258, UOC). Sitio de cuatro páginas para
 - **Nombre:** Manuel Nicolás Budesca
 - **GitHub:** [mnicolasbu](https://github.com/mnicolasbu)
 - **Asignatura:** Herramientas HTML y CSS II (M4.258), UOC
-- **Entrega:** PEC 1¡2
+- **Entrega:** PEC 2
 
 ## Páginas
 
